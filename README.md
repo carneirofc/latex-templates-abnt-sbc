@@ -11,6 +11,7 @@ Brazilian Computer Society (SBC) article format.
 | `abntex2/trabalho-academico/` | `abntex2-modelo-trabalho-academico.tex` | Thesis / monograph following ABNT (NBR 14724) |
 | `abntex2/projeto-pesquisa/` | `abntex2-modelo-projeto-pesquisa.tex` | Research proposal following ABNT (NBR 15287) |
 | `sbc/` | `sbc-template.tex` | Article in the SBC format (Brazilian computing conferences and journals) |
+| `report/` | (to be created) | The actual capstone report, built from one of the templates above |
 
 Each folder is self-contained: the `.tex` file, a sample bibliography (`.bib`) and
 the support files it needs. `sbc/sbc_template-instrucoes.pdf` holds SBC's official
@@ -44,10 +45,8 @@ is not versioned.
 
 ## Using a template
 
-Copy the chosen template folder into the project that will hold the document
-(for example `paper/` in
-[epics-base-vulnerability-detection-study](https://github.com/carneirofc/epics-base-vulnerability-detection-study))
-and edit the copy. This repository keeps only the pristine templates.
+The capstone report lives in `report/`: copy the chosen template's files there
+and edit the copy. The template folders keep only the pristine upstream files.
 
 ## License and credits
 
