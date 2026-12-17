@@ -7,4 +7,6 @@ format (ABNT article `../abntex2/artigo`, ABNT thesis `../abntex2/trabalho-acade
 or SBC `../sbc`): copy that template's files into this folder and edit them here.
 
 The report text is written in Portuguese; everything else in this repository is in
-English. Build with `latexmk -pdf`; output goes to `build/`, which is not versioned.
+English. Name the main file `main.tex` and build it from the repository root
+with `make report` (containerized latexmk); output goes to `build/`, which is not
+versioned.

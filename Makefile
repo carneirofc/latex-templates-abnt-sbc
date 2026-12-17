@@ -1,18 +1,44 @@
-# Builds every template into <folder>/build/
-LATEXMK ?= latexmk
+# Builds every template into <folder>/build/.
+# By default latexmk runs inside a container (podman, or docker if podman is
+# missing). Use `make <target> CONTAINER=` to run a local latexmk instead.
 
-.PHONY: all artigo trabalho-academico projeto-pesquisa sbc clean
+IMAGE     ?= localhost/latex-abnt-sbc-builder:latest
+ENGINE    ?= $(shell command -v podman 2>/dev/null || command -v docker 2>/dev/null)
+CONTAINER ?= 1
+LATEXMK_FLAGS ?= -pdf -interaction=nonstopmode -halt-on-error
 
-all: artigo trabalho-academico projeto-pesquisa sbc
+ifeq ($(CONTAINER),1)
+# $(1) = folder, mounted at /w
+LATEXMK = $(ENGINE) run --rm -v "$(CURDIR)/$(1):/w:Z" -w /w --entrypoint latexmk $(IMAGE)
+else
+LATEXMK = cd $(1) && latexmk
+endif
 
-artigo:
-	cd abntex2/artigo && $(LATEXMK) -pdf abntex2-modelo-artigo.tex
-trabalho-academico:
-	cd abntex2/trabalho-academico && $(LATEXMK) -pdf abntex2-modelo-trabalho-academico.tex
-projeto-pesquisa:
-	cd abntex2/projeto-pesquisa && $(LATEXMK) -pdf abntex2-modelo-projeto-pesquisa.tex
-sbc:
-	cd sbc && $(LATEXMK) -pdf sbc-template.tex
+.PHONY: all image artigo trabalho-academico projeto-pesquisa sbc report clean help
 
-clean:
-	rm -rf abntex2/*/build sbc/build
+all: artigo trabalho-academico projeto-pesquisa sbc  ## Build every template
+
+image:  ## Build the container image from Containerfile
+	$(ENGINE) build -t $(IMAGE) -f Containerfile .
+
+artigo:  ## ABNT article
+	$(call LATEXMK,abntex2/artigo) $(LATEXMK_FLAGS) abntex2-modelo-artigo.tex
+
+trabalho-academico:  ## ABNT thesis
+	$(call LATEXMK,abntex2/trabalho-academico) $(LATEXMK_FLAGS) abntex2-modelo-trabalho-academico.tex
+
+projeto-pesquisa:  ## ABNT research proposal
+	$(call LATEXMK,abntex2/projeto-pesquisa) $(LATEXMK_FLAGS) abntex2-modelo-projeto-pesquisa.tex
+
+sbc:  ## SBC article
+	$(call LATEXMK,sbc) $(LATEXMK_FLAGS) sbc-template.tex
+
+REPORT_MAIN ?= main.tex
+report:  ## The capstone report (report/$(REPORT_MAIN))
+	$(call LATEXMK,report) $(LATEXMK_FLAGS) $(REPORT_MAIN)
+
+clean:  ## Remove every build/ folder
+	rm -rf abntex2/*/build sbc/build report/build
+
+help:
+	@grep -E '^[a-z-]+:.*##' Makefile | sed 's/:.*## /\t/'

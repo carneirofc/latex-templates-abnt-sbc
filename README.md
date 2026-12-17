@@ -20,28 +20,35 @@ formatting instructions. The template contents are kept as published upstream
 
 ## Building
 
-Requirements: a TeX distribution with `latexmk`, `pdflatex`, `bibtex` and the
-`abntex2` package (Arch: `texlive-basic texlive-latexextra texlive-publishers
-texlive-langportuguese texlive-binextra`; Debian/Ubuntu: `texlive-publishers
-texlive-lang-portuguese latexmk`).
+The build runs `latexmk` inside a container, so no local TeX installation is
+needed. It uses podman (or docker if podman is missing) and the image defined in
+`Containerfile` (`pandoc/extra` TeX Live plus abnTeX2, Portuguese hyphenation
+and the fonts the templates use).
 
 ```bash
+make image               # build the container image once (about 1.2 GB)
 make                     # build every template
 make artigo              # ABNT article only
 make trabalho-academico  # ABNT thesis only
 make projeto-pesquisa    # ABNT research proposal only
 make sbc                 # SBC article only
+make report              # the capstone report (report/main.tex)
 make clean               # remove the build/ folders
+make help                # list the targets
 ```
 
-Or, inside a template folder:
+Each PDF lands in `<folder>/build/`, which is not versioned.
+
+To use a local TeX Live instead of the container, pass `CONTAINER=`:
 
 ```bash
-latexmk -pdf abntex2-modelo-artigo.tex
+make artigo CONTAINER=
 ```
 
-Each folder's `.latexmkrc` sends the PDF and auxiliary files to `build/`, which
-is not versioned.
+Local requirements: `latexmk`, `pdflatex`, `bibtex` and the `abntex2` package
+(Arch: `texlive-basic texlive-latexextra texlive-publishers
+texlive-langportuguese texlive-binextra`; Debian/Ubuntu: `texlive-publishers
+texlive-lang-portuguese latexmk`).
 
 ## Using a template
 

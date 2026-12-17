@@ -1,4 +1,4 @@
-This repository redistributes third-party templates without content changes:
+This repository redistributes third-party templates. Changes from upstream are listed per template.
 
 abntex2/
   abnTeX2 examples (https://github.com/abntex/abntex2),
@@ -14,3 +14,5 @@ sbc/
   sbc-template.sty: Jomi Hübner and Rafael Bordini (2001, updated 2005 and 2017).
   caption2.sty: Copyright (C) 1994-2002 Axel Sommerfeldt (LPPL).
   Rights to the SBC template belong to its authors and to SBC.
+  Change: removed the duplicate `\usepackage[latin1]{inputenc}` line from
+  sbc-template.tex (the file is UTF-8 and the line caused an option clash).
