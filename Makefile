@@ -14,12 +14,16 @@ else
 LATEXMK = cd $(1) && latexmk
 endif
 
-.PHONY: all image artigo trabalho-academico projeto-pesquisa sbc report clean help
+.PHONY: all image lock artigo trabalho-academico projeto-pesquisa sbc report clean help
 
 all: artigo trabalho-academico projeto-pesquisa sbc  ## Build every template
 
 image:  ## Build the container image from Containerfile
-	$(ENGINE) build -t $(IMAGE) -f Containerfile .
+	$(ENGINE) build $(if $(TL_REPOSITORY),--build-arg TL_REPOSITORY=$(TL_REPOSITORY)) -t $(IMAGE) -f Containerfile .
+
+lock:  ## Record the image's TeX Live package revisions in texlive-packages.lock
+	$(ENGINE) run --rm --entrypoint sh $(IMAGE) -c \
+	  'tlmgr version | head -2; tlmgr info --only-installed --data name,localrev,cat-version' > texlive-packages.lock
 
 artigo:  ## ABNT article
 	$(call LATEXMK,abntex2/artigo) $(LATEXMK_FLAGS) abntex2-modelo-artigo.tex

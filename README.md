@@ -27,6 +27,7 @@ and the fonts the templates use).
 
 ```bash
 make image               # build the container image once (about 1.2 GB)
+make lock                # record its TeX Live package revisions
 make                     # build every template
 make artigo              # ABNT article only
 make trabalho-academico  # ABNT thesis only
@@ -35,6 +36,16 @@ make sbc                 # SBC article only
 make report              # the capstone report (report/main.tex)
 make clean               # remove the build/ folders
 make help                # list the targets
+```
+
+The base image is pinned by digest, and `texlive-packages.lock` records the TeX
+Live package revisions used for the report (`make lock` regenerates it after
+`make image`). The image installs packages from the live CTAN mirror, which serves
+TeX Live 2026 only until TeX Live 2027 is released; after that, rebuild from the
+frozen archive:
+
+```bash
+make image TL_REPOSITORY=https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2026/tlnet-final
 ```
 
 Each PDF lands in `<folder>/build/`, which is not versioned.
