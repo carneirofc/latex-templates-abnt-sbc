@@ -14,7 +14,7 @@ else
 LATEXMK = cd $(1) && latexmk
 endif
 
-.PHONY: all image lock artigo trabalho-academico projeto-pesquisa sbc report clean help
+.PHONY: all image lock artigo trabalho-academico projeto-pesquisa sbc clean help
 
 all: artigo trabalho-academico projeto-pesquisa sbc  ## Build every template
 
@@ -37,12 +37,8 @@ projeto-pesquisa:  ## ABNT research proposal
 sbc:  ## SBC article
 	$(call LATEXMK,sbc) $(LATEXMK_FLAGS) sbc-template.tex
 
-REPORT_MAIN ?= main.tex
-report:  ## The capstone report (report/$(REPORT_MAIN))
-	$(call LATEXMK,report) $(LATEXMK_FLAGS) $(REPORT_MAIN)
-
 clean:  ## Remove every build/ folder
-	rm -rf abntex2/*/build sbc/build report/build
+	rm -rf abntex2/*/build sbc/build
 
 help:
 	@grep -E '^[a-z-]+:.*##' Makefile | sed 's/:.*## /\t/'

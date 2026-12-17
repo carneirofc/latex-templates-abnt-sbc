@@ -6,7 +6,7 @@
 #   mirror works until TeX Live 2027 is released; after that, build with
 #   --build-arg TL_REPOSITORY=https://ftp.math.utah.edu/pub/tex/historic/systems/texlive/2026/tlnet-final
 # - texlive-packages.lock records the package revisions of the last image used
-#   for the report (regenerate it with `make lock`).
+#   for the templates (regenerate it with `make lock`).
 FROM docker.io/pandoc/extra:3.9@sha256:dfae5cf73a0e0ad40acf23d2d2c4adf5715e560aeea3324aa87e68faaa2e70c9
 ARG TL_REPOSITORY=https://mirror.ctan.org/systems/texlive/tlnet
 RUN tlmgr option repository "$TL_REPOSITORY" \

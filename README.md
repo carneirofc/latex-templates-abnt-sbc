@@ -11,7 +11,6 @@ Brazilian Computer Society (SBC) article format.
 | `abntex2/trabalho-academico/` | `abntex2-modelo-trabalho-academico.tex` | Thesis / monograph following ABNT (NBR 14724) |
 | `abntex2/projeto-pesquisa/` | `abntex2-modelo-projeto-pesquisa.tex` | Research proposal following ABNT (NBR 15287) |
 | `sbc/` | `sbc-template.tex` | Article in the SBC format (Brazilian computing conferences and journals) |
-| `report/` | (to be created) | The actual capstone report, built from one of the templates above |
 
 Each folder is self-contained: the `.tex` file, a sample bibliography (`.bib`) and
 the support files it needs. `sbc/sbc_template-instrucoes.pdf` holds SBC's official
@@ -33,13 +32,12 @@ make artigo              # ABNT article only
 make trabalho-academico  # ABNT thesis only
 make projeto-pesquisa    # ABNT research proposal only
 make sbc                 # SBC article only
-make report              # the capstone report (report/main.tex)
 make clean               # remove the build/ folders
 make help                # list the targets
 ```
 
 The base image is pinned by digest, and `texlive-packages.lock` records the TeX
-Live package revisions used for the report (`make lock` regenerates it after
+Live package revisions used for the templates (`make lock` regenerates it after
 `make image`). The image installs packages from the live CTAN mirror, which serves
 TeX Live 2026 only until TeX Live 2027 is released; after that, rebuild from the
 frozen archive:
@@ -63,8 +61,10 @@ texlive-lang-portuguese latexmk`).
 
 ## Using a template
 
-The capstone report lives in `report/`: copy the chosen template's files there
-and edit the copy. The template folders keep only the pristine upstream files.
+Copy the chosen template's folder into the document's own repository and edit the
+copy there; the template folders here keep only the pristine upstream files. The
+capstone report, for example, lives in
+[epics-base-vulnerability-detection-report](https://github.com/carneirofc/epics-base-vulnerability-detection-report).
 
 ## License and credits
 
