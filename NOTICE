@@ -1,0 +1,16 @@
+This repository redistributes third-party templates without content changes:
+
+abntex2/
+  abnTeX2 examples (https://github.com/abntex/abntex2),
+  folder doc/latex/abntex2/examples, commit 0cb2fe32e3ca5dbcbb08098497603777837f5098 (2023-09-14).
+  Copyright (c) 2012-2023 abnTeX2 and contributors (https://www.abntex.net.br/).
+  Distributed under the LaTeX Project Public License 1.3c (LPPL 1.3c);
+  the license text is in abntex2/LICENSE-LPPL-1.3c.txt.
+
+sbc/
+  Article template of the Brazilian Computer Society (SBC, Sociedade Brasileira de Computação),
+  downloaded from https://www.sbc.org.br/wp-content/uploads/2024/07/modelosparapublicaodeartigos.zip
+  (folder Template_SBC/template-latex plus the PDF instructions).
+  sbc-template.sty: Jomi Hübner and Rafael Bordini (2001, updated 2005 and 2017).
+  caption2.sty: Copyright (C) 1994-2002 Axel Sommerfeldt (LPPL).
+  Rights to the SBC template belong to its authors and to SBC.
