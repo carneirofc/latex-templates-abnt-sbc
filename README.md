@@ -63,8 +63,8 @@ texlive-lang-portuguese latexmk`).
 
 Copy the chosen template's folder into the document's own repository and edit the
 copy there; the template folders here keep only the pristine upstream files. The
-capstone report, for example, lives in
-[epics-base-vulnerability-detection-report](https://github.com/carneirofc/epics-base-vulnerability-detection-report).
+capstone report, for example, lives in its own private repository,
+`epics-base-vulnerability-detection-report`.
 
 ## License and credits
 
