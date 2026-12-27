@@ -8,6 +8,11 @@
 LaTeX templates for Brazilian academic papers and theses: ABNT (abnTeX2) and the
 Brazilian Computer Society (SBC) article format.
 
+![A page of each template: ABNT article, ABNT thesis cover, ABNT research proposal with figures, and SBC article](docs/templates.webp)
+
+From left to right: ABNT article, ABNT thesis, ABNT research proposal and SBC article, built from the files in this
+repository with `make`.
+
 ## Templates
 
 | Folder | Main file | Use it for |
