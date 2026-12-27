@@ -1,5 +1,10 @@
 # latex-templates-abnt-sbc
 
+![LaTeX](https://img.shields.io/badge/LaTeX-008080?logo=latex&logoColor=white)
+![ABNT](https://img.shields.io/badge/ABNT-informational)
+![SBC](https://img.shields.io/badge/SBC-informational)
+[![license: MIT](https://img.shields.io/badge/license-MIT-blue)](https://github.com/carneirofc/latex-templates-abnt-sbc/blob/main/LICENSE)
+
 LaTeX templates for Brazilian academic papers and theses: ABNT (abnTeX2) and the
 Brazilian Computer Society (SBC) article format.
 
